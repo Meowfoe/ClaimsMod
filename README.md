@@ -59,6 +59,10 @@ Each player can keep 8 chunks loaded by default. It's the claim owner's allowanc
 
 Optional. With JourneyMap installed, claims show on the minimap and fullscreen map in the same colours as the claims map. Right-clicking the fullscreen map gives the same claim options as the claims map, and double-clicking a claim opens it in the claims screen. Hovering a claim shows its name and owner.
 
+## Xaero's World Map & Minimap
+
+Optional. With Xaero's World Map or Xaero's Minimap installed, claims render as native chunk highlights with kept-loaded amber inner borders. Hovering shows claim info on World Map and in the Minimap info display, right-clicking World Map gives the same claim options, and double-clicking a claim opens it in the claims screen.
+
 ## Commands
 
 | Command | |

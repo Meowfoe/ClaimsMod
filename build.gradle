@@ -42,11 +42,36 @@ repositories {
         name = 'JourneyMap (Public)'
         url = 'https://jm.gserv.me/repository/maven-public/'
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    xaeroWorldMapJar
+}
+
+var extractXaeroLib = tasks.register('extractXaeroLib', Copy) {
+    from {
+        configurations.xaeroWorldMapJar.collect { zipTree(it) }
+    }
+    include 'META-INF/jarjar/xaerolib-*.jar'
+    eachFile { f -> f.path = f.name }
+    includeEmptyDirs = false
+    into "${layout.buildDirectory.get()}/xaerolib"
 }
 
 dependencies {
-    // Optional at runtime: only the client.journeymap package may use these classes.
+    // Optional at runtime: only client.journeymap and client.xaero may use these classes.
     compileOnly "info.journeymap:journeymap-api-neoforge:${journeymap_api_version}"
+    xaeroWorldMapJar "maven.modrinth:xaeros-world-map:${xaero_worldmap_version}"
+    compileOnly "maven.modrinth:xaeros-world-map:${xaero_worldmap_version}"
+    compileOnly "maven.modrinth:xaeros-minimap:${xaero_minimap_version}"
+    compileOnly fileTree("${layout.buildDirectory.get()}/xaerolib") {
+        builtBy extractXaeroLib
+    }
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'

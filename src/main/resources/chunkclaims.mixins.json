@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.maddie.chunkclaims.client.xaero.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.maddie.chunkclaims.client.xaero.XaeroMixinPlugin",
+  "client": [
+    "WorldMapHighlighterRegistryMixin",
+    "GuiMapMixin",
+    "MinimapHighlighterRegistryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

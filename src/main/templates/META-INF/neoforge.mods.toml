@@ -9,9 +9,12 @@ displayName = "${mod_name}"
 authors = "${mod_authors}"
 description = '''
 Claim chunks to protect your builds, chests and animals, and trust the people
-you want to let in. Comes with a claims map, and shows claims on JourneyMap if
-you have it.
+you want to let in. Comes with a claims map, and shows claims on JourneyMap
+or Xaero's World Map / Minimap if you have them.
 '''
+
+[[mixins]]
+config = "chunkclaims.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -32,5 +35,20 @@ side = "BOTH"
 modId = "journeymap"
 type = "optional"
 versionRange = "[1.21.1-6.0.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Optional. Without Xaero's maps you just don't get their overlays.
+[[dependencies.${mod_id}]]
+modId = "xaeroworldmap"
+type = "optional"
+versionRange = "[1.44.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "xaerominimap"
+type = "optional"
+versionRange = "[26.4.0,)"
 ordering = "AFTER"
 side = "CLIENT"
